@@ -6,3 +6,6 @@ __pycache__/
 *.sqlite3
 .pytest_cache/
 .env
+# Local database and environment secrets
+learning_os.db
+*.db
