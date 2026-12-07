@@ -1,2 +1,14 @@
+pyproject.toml me ye copy paste krdo
+[project]
+name = "personalized-learning-os"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+	"fastapi>=0.115.0",
+	"uvicorn>=0.32.0",
+	"sqlalchemy>=2.0.35",
+	"pydantic>=2.9.0",
+]
+
 [tool.vercel]
 entrypoint = "backend.main:app"
