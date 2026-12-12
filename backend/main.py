@@ -928,3 +928,15 @@ def serve_frontend():
     if not index_file.exists():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Frontend not built")
     return FileResponse(index_file)
+import os
+from fastapi.staticfiles import StaticFiles
+
+if FRONTEND_DIR.exists():
+    app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="static")
+
+@app.get("/{full_path:path}", include_in_schema=False)
+async def serve_frontend(full_path: str):
+    index_file = FRONTEND_DIR / "index.html"
+    if not index_file.exists():
+        raise HTTPException(status_code=404, detail="Frontend index.html not found")
+    return FileResponse(index_file)
